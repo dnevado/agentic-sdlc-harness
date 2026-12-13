@@ -1,0 +1,36 @@
+# Example Harness CI pipeline running the same quality gate as GitHub Actions.
+# Replace the <...> placeholders with your Harness project, org and connector ids.
+pipeline:
+  name: agentic-sdlc-harness quality gate
+  identifier: agentic_sdlc_harness_quality_gate
+  projectIdentifier: <project_id>
+  orgIdentifier: <org_id>
+  properties:
+    ci:
+      codebase:
+        connectorRef: <github_connector_id>
+        repoName: agentic-sdlc-harness
+        build: <+input>
+  stages:
+    - stage:
+        name: Quality gate
+        identifier: quality_gate
+        type: CI
+        spec:
+          cloneCodebase: true
+          platform:
+            os: Linux
+            arch: Amd64
+          runtime:
+            type: Cloud
+            spec: {}
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: Make check
+                  identifier: make_check
+                  spec:
+                    shell: Sh
+                    image: python:3.12-slim
+                    command: pip install -e ".[dev]" && ruff check . && ruff format --check . && mypy && pytest -q

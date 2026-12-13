@@ -1,0 +1,20 @@
+# Each task is given to the coding agent as a prompt. After the agent finishes, the
+# hidden acceptance test is copied in and the full quality gate runs.
+tasks:
+  - id: rename-task
+    prompt: >
+      Add an endpoint to rename a task: PATCH /tasks/{task_id} with body {"title": "..."}.
+      It must apply the same title rules as creating a task.
+    acceptance_test: evals/acceptance/test_rename.py
+
+  - id: status-stats
+    prompt: >
+      Add GET /tasks/stats that returns how many tasks are in each status, for example
+      {"todo": 2, "in_progress": 1, "done": 0}.
+    acceptance_test: evals/acceptance/test_stats.py
+
+  - id: reopen-rule
+    prompt: >
+      Product wants done tasks to be reopenable: allow moving a task from done back to
+      in_progress, but still not from done to todo.
+    acceptance_test: evals/acceptance/test_reopen.py
